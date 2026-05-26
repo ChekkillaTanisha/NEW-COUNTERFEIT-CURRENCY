@@ -1,0 +1,203 @@
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, sans-serif;
+
+    background:url("bg.jpg")
+    no-repeat center center fixed;
+
+    background-size:cover;
+
+    height:100vh;
+
+    overflow:hidden;
+}
+
+/* SPLASH SCREEN */
+
+#splash{
+
+    position:fixed;
+
+    width:100%;
+    height:100vh;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)
+    ),
+    url("bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    z-index:9999;
+}
+
+.loader{
+
+    border:6px solid rgba(255,255,255,0.2);
+
+    border-top:6px solid white;
+
+    border-radius:50%;
+
+    width:70px;
+    height:70px;
+
+    animation:spin 0.7s linear infinite;
+
+    margin-bottom:25px;
+}
+
+@keyframes spin{
+
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+#splash h2{
+
+    font-size:32px;
+
+    letter-spacing:4px;
+
+    color:white;
+
+    text-shadow:0 0 15px white;
+}
+
+/* MAIN CONTENT */
+
+.overlay{
+
+    width:100%;
+    height:100vh;
+
+    background:rgba(0,0,0,0.65);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    backdrop-filter:blur(4px);
+}
+
+h1{
+
+    font-size:58px;
+
+    margin-bottom:35px;
+
+    text-shadow:2px 2px 15px black;
+}
+
+form{
+
+    background:rgba(255,255,255,0.08);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 0 25px rgba(0,0,0,0.5);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+}
+
+input{
+
+    padding:12px;
+
+    margin-bottom:20px;
+
+    color:white;
+}
+
+button{
+
+    padding:14px 30px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#00c853;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    background:#00e676;
+
+    transform:scale(1.05);
+}
+
+.preview img{
+
+    margin-top:30px;
+
+    width:320px;
+
+    border-radius:15px;
+
+    border:3px solid white;
+
+    box-shadow:0 0 20px black;
+}
+
+.result{
+
+    margin-top:25px;
+
+    text-align:center;
+}
+
+.result h2{
+
+    font-size:42px;
+
+    margin-bottom:10px;
+}
+
+.result p{
+
+    font-size:22px;
+}

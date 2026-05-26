@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Counterfeit Currency Detection</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</head>
+
+<body>
+
+    <!-- SPLASH SCREEN -->
+
+    <div id="splash">
+
+        <div class="loader"></div>
+
+        <h2>AI • ML • BLOCKCHAIN</h2>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="overlay">
+
+        <h1>Counterfeit Currency Detection</h1>
+
+        <!-- FORM -->
+
+        <form method="POST"
+        enctype="multipart/form-data"
+        onsubmit="showLoader()">
+
+            <input type="file"
+            name="image"
+            required>
+
+            <button type="submit">
+
+                Detect Currency
+
+            </button>
+
+        </form>
+
+        <!-- IMAGE PREVIEW -->
+
+        {% if filename %}
+
+            <div class="preview">
+
+                <img src="{{ url_for(
+                'static',
+                filename='../uploads/' + filename
+                ) }}">
+
+            </div>
+
+        {% endif %}
+
+        <!-- RESULT -->
+
+        {% if result %}
+
+            <div class="result">
+
+                <h2>{{ result }}</h2>
+
+                <p>
+
+                    Confidence:
+                    {{ confidence }}%
+
+                </p>
+
+                <p>
+
+                    Times Verified:
+                    {{ times_verified }}
+
+                </p>
+
+                <p>
+
+                    Last Verified:
+                    {{ last_verified }}
+
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
